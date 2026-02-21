@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <!-- Sidebar Genre -->
+    <div class="sidebar">
+        <h2 class="sidebar-title"><i class="fas fa-filter"></i> Filter by Genre</h2>
+        <ul class="genre-list">
+            <li class="genre-item">
+                <a href="#" class="genre-link active" data-genre="all">
+                    <i class="fas fa-globe"></i> All Genres
+                </a>
+            </li>
+            {% for genre in movies_data.genres %}
+            <li class="genre-item">
+                <a href="#" class="genre-link" data-genre="{{ genre }}">
+                    <i class="fas fa-tag"></i> {{ genre }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <button class="watch-button" onclick="startRandomPlayback('Movie', 'trailer')">
+            <i class="fas fa-play"></i> Watch Movie
+        </button>
+    </div>
+        
+        <!-- Top Rated Section -->
+        <section class="movie-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Top Rated Movies</h2>
+            <div class="movie-grid" id="topRatedGrid">
+                {% for movie in movies_data.top_rated %}
+                <div class="movie-card" data-id="{{ movie.id }}">
+                    <div class="movie-image">
+                        <img src="{{ movie.image }}" alt="{{ movie.title }}" class="movie-poster" 
+                             loading="lazy">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">{{ movie.title }}</h3>
+                        <p class="movie-details">
+                            <i class="fas fa-calendar-alt"></i> {{ movie.year }} · 
+                            <i class="fas fa-tag"></i> {{ movie.price }}
+                        </p>
+                        <p class="movie-description">
+                            {{ movie.description[:80] }}...
+                        </p>
+                        <div class="movie-genres">
+                            {% for genre in movie.genre %}
+                            <span class="genre-tag">{{ genre }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Latest Movies Section -->
+        <section class="movie-section">
+            <h2 class="section-title"><i class="fas fa-bolt"></i> Latest Releases</h2>
+            <div class="movie-grid" id="latestMoviesGrid">
+                {% for movie in movies_data.latest_movies %}
+                <div class="movie-card" data-id="{{ movie.id }}">
+                    <div class="movie-image">
+                        <img src="{{ movie.image }}" alt="{{ movie.title }}" class="movie-poster"
+                             loading="lazy">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">{{ movie.title }}</h3>
+                        <p class="movie-details">
+                            <i class="fas fa-calendar-alt"></i> {{ movie.year }} · 
+                            <i class="fas fa-tag"></i> {{ movie.price }}
+                        </p>
+                        <p class="movie-description">
+                            {{ movie.description[:80] }}...
+                        </p>
+                        <div class="movie-genres">
+                            {% for genre in movie.genre %}
+                            <span class="genre-tag">{{ genre }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

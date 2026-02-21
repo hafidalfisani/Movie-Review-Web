@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <div class="content-area">
+        <h1 class="page-title">
+            <i class="fas fa-search"></i> Search Results
+        </h1>
+        
+        <div class="search-results-info" style="margin-bottom: 30px;">
+            <p style="color: #b0b8d0;">
+                Showing results for: <strong style="color: #4a9eff;">"{{ query }}"</strong>
+            </p>
+            <p style="color: #8a9bb0; font-size: 14px;">
+                Found {{ results_count }} items
+            </p>
+        </div>
+        
+        {% if results %}
+        <div class="movie-grid">
+            {% for item in results %}
+            <div class="movie-card" data-id="{{ item.id }}">
+                <div class="movie-image">
+                    <img src="{{ item.image }}" alt="{{ item.title }}" class="movie-poster"
+                         onerror="this.src='https://via.placeholder.com/300x450/2c3e50/ffffff?text=No+Image'">
+                    {% if item.type == 'tv' %}
+                    <span class="badge badge-trending" style="position: absolute; top: 10px; left: 10px;">
+                        <i class="fas fa-tv"></i> TV
+                    </span>
+                    {% else %}
+                    <span class="badge badge-new" style="position: absolute; top: 10px; left: 10px;">
+                        <i class="fas fa-film"></i> Movie
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">{{ item.title }}</h3>
+                    <p class="movie-details">
+                        <i class="fas fa-calendar-alt"></i> {{ item.year }} · 
+                        <i class="fas fa-clock"></i> {{ item.duration }} ·
+                        <i class="fas fa-tag"></i> {{ item.price }}
+                    </p>
+                    <div class="movie-details-enhanced">
+                        <span class="movie-rating">
+                            <i class="fas fa-star"></i> {{ item.rating }}
+                        </span>
+                        <span class="movie-quality {% if '4K' in item.quality %}quality-4k{% else %}quality-hd{% endif %}">
+                            <i class="fas fa-hd"></i> {{ item.quality }}
+                        </span>
+                    </div>
+                    <p class="movie-description">
+                        {{ item.description[:80] }}...
+                    </p>
+                    <div class="movie-genres">
+                        {% for genre in item.genre[:3] %}
+                        <span class="genre-tag">{{ genre }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-search empty-state-icon"></i>
+            <h3 class="empty-state-title">No results found</h3>
+            <p class="empty-state-description">
+                No items found for "{{ query }}". Try searching for something else.
+            </p>
+            <div style="margin-top: 20px;">
+                <a href="{{ url_for('index') }}" class="watch-button" style="display: inline-flex; width: auto; padding: 10px 20px;">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

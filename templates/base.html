@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} - MovieReview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('index') }}" class="logo">MovieReview</a>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-item">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{{ url_for('movies') }}" class="nav-item">
+                <i class="fas fa-film"></i> Movies
+            </a>
+            <a href="{{ url_for('tvshows') }}" class="nav-item">
+                <i class="fas fa-tv"></i> TV Shows
+            </a>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon" onclick="submitSearch()"></i>
+            <form id="searchForm" action="/search_page" method="get" style="display: inline; width: 100%;">
+                <input type="text" 
+                       class="search-input" 
+                       name="q" 
+                       placeholder="Search movies, TV shows..." 
+                       autocomplete="off"
+                       minlength="2"
+                       required>
+            </form>
+            <div class="search-results"></div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Simple search submit function
+    function submitSearch() {
+        const form = document.getElementById('searchForm');
+        const input = form.querySelector('input[name="q"]');
+        if (input.value.trim().length >= 2) {
+            form.submit();
+        }
+    }
+    
+    // Auto-submit on Enter
+    document.querySelector('.search-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (this.value.trim().length >= 2) {
+                document.getElementById('searchForm').submit();
+            }
+        }
+    });
+</script>
+    <div class="container">
+       
+        <!-- Main Content -->
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-film"></i> MovieReview</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Home Cinema</p>
+                <p><i class="fas fa-phone"></i> + 62895326607459</p>
+                <p><i class="fas fa-envelope"></i> @moviereview.com</p>
+            </div>
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="{{ url_for('movies') }}"><i class="fas fa-film"></i> Movies</a></li>
+                    <li><a href="{{ url_for('tvshows') }}"><i class="fas fa-tv"></i> TV Shows</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                <p>Your premier destination for movie reviews, ratings, and recommendations.</p>
+                <p>&copy; 2025 MovieReview. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> for movie lovers worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Area -->
+    <div class="notification"></div>
+
+    <!-- Loading Spinner -->
+    <div class="filter-loading">
+        <div class="spinner"></div>
+        <p>Loading movies...</p>
+    </div>
+
+    <!-- Filter Tags Display -->
+    <div class="filter-tags-container" style="margin: 20px 0;"></div>
+
+    <script>
+        // Expose movies data to global scope
+        window.moviesData = {{ movies_data|tojson|safe }};
+    </script>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

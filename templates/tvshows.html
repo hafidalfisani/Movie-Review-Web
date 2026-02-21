@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <div class="sidebar">
+        <h2 class="sidebar-title"><i class="fas fa-filter"></i> TV Categories</h2>
+        <ul class="genre-list">
+            <li class="genre-item">
+                <a href="#" class="genre-link active" data-genre="all">
+                    <i class="fas fa-globe"></i> All TV Shows
+                </a>
+            </li>
+            <li class="genre-item"><a href="#" class="genre-link" data-genre="Drama"><i class="fas fa-theater-masks"></i> Drama</a></li>
+            <li class="genre-item"><a href="#" class="genre-link" data-genre="Comedy"><i class="fas fa-laugh"></i> Comedy</a></li>
+            <li class="genre-item"><a href="#" class="genre-link" data-genre="Sci-Fi"><i class="fas fa-rocket"></i> Sci-Fi</a></li>
+            <li class="genre-item"><a href="#" class="genre-link" data-genre="Documentary"><i class="fas fa-file-alt"></i> Documentary</a></li>
+            <li class="genre-item"><a href="#" class="genre-link" data-genre="Crime"><i class="fas fa-gavel"></i> Crime</a></li>
+        </ul>
+        <button class="watch-button" onclick="startRandomPlayback('TV Show', 'subscribe')">
+            <i class="fas fa-play"></i> Watch TV Show
+        </button>
+    </div>
+    
+    <div class="content-area">
+        <h1 class="page-title">📺 TV Shows</h1>
+        
+        <section class="movie-section">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Popular TV Shows</h2>
+            <div class="movie-grid" id="tvShowsGrid">
+                {% if movies_data.tv_shows %}
+                    {% for show in movies_data.tv_shows %}
+                    <div class="movie-card" data-id="{{ show.id }}">
+                        <div class="movie-image">
+                            <img src="{{ show.image }}" alt="{{ show.title }}" class="movie-poster"
+                                 loading="lazy">
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">{{ show.title }}</h3>
+                            <p class="movie-details">
+                                <i class="fas fa-calendar-alt"></i> {{ show.year }} · 
+                                <i class="fas fa-tag"></i> {{ show.price }}
+                            </p>
+                            <p class="movie-description">
+                                {{ show.description[:80] }}...
+                            </p>
+                            <div class="movie-genres">
+                                {% for genre in show.genre %}
+                                <span class="genre-tag">{{ genre }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    {% for movie in movies_data.top_rated %}
+                    <div class="movie-card" data-id="{{ movie.id }}">
+                        <div class="movie-image">
+                            <img src="{{ movie.image }}" alt="{{ movie.title }}" class="movie-poster"
+                                 loading="lazy">
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">{{ movie.title }}</h3>
+                            <p class="movie-details">
+                                <i class="fas fa-calendar-alt"></i> {{ movie.year }} · 
+                                <i class="fas fa-tag"></i> {{ movie.price }}
+                            </p>
+                            <p class="movie-description">
+                                {{ movie.description[:80] }}...
+                            </p>
+                            <div class="movie-genres">
+                                {% for genre in movie.genre %}
+                                <span class="genre-tag">{{ genre }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <!-- Additional TV Shows -->
+                <div class="movie-card" data-id="14">
+                    <div class="movie-image">
+                        <img src="https://image.tmdb.org/t/p/w300/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg" alt="Wednesday" class="movie-poster"
+                             loading="lazy">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Wednesday</h3>
+                        <p class="movie-details">
+                            <i class="fas fa-calendar-alt"></i> 2022 · 
+                            <i class="fas fa-tag"></i> $4.99
+                        </p>
+                        <p class="movie-description">
+                            Follows Wednesday Addams' years as a student at Nevermore Academy.
+                        </p>
+                        <div class="movie-genres">
+                            <span class="genre-tag">Comedy</span>
+                            <span class="genre-tag">Fantasy</span>
+                            <span class="genre-tag">Mystery</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card" data-id="15">
+                    <div class="movie-image">
+                        <img src="https://image.tmdb.org/t/p/w300/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg" alt="House of the Dragon" class="movie-poster"
+                             loading="lazy">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">House of the Dragon</h3>
+                        <p class="movie-details">
+                            <i class="fas fa-calendar-alt"></i> 2022 · 
+                            <i class="fas fa-tag"></i> $4.99
+                        </p>
+                        <p class="movie-description">
+                            The story of House Targaryen set 200 years before the events of Game of Thrones.
+                        </p>
+                        <div class="movie-genres">
+                            <span class="genre-tag">Action</span>
+                            <span class="genre-tag">Adventure</span>
+                            <span class="genre-tag">Drama</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
